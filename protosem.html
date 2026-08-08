@@ -4,115 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Protosem — Satheesh</title>
-<meta name="description" content="20-week Protosem incubator log — Satheesh">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --green:#2ee878; --green-deep:#20c464; --ink:#0e0f0c; --paper:#ffffff;
-    --grey:#6b7280; --grey-line:#e9e9e4; --violet:#8b5cf6; --orange:#ff8a3d; --yellow:#ffd166;
-    --sidebar-w:280px;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0; font-family:'Inter', sans-serif; color:var(--ink); background:var(--paper); cursor:none;}
-  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0;}
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  ::selection{background:var(--ink); color:var(--green);}
-  @media (hover:none), (pointer:coarse){ body{cursor:auto;} #cursor-ring,#cursor-dot{display:none;} }
 
-  #cursor-dot{ position:fixed; top:0; left:0; width:6px; height:6px; background:var(--ink); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-  #cursor-ring{
-    position:fixed; top:0; left:0; width:38px; height:38px; border-radius:50%; border:1.5px solid var(--ink);
-    pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
-    display:flex; align-items:center; justify-content:center;
-    transition:width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
-    font-size:0.62rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
-  }
-  #cursor-ring.on{ width:64px; height:64px; background:var(--ink); color:var(--green); border-color:var(--ink); }
+:root{
+  --green:#2ee878; --green-deep:#20c464; --ink:#0e0f0c; --paper:#ffffff;
+  --grey:#6b7280; --grey-line:#e9e9e4; --violet:#8b5cf6; --orange:#ff8a3d; --yellow:#ffd166;
+  --sidebar-w:280px;
+}
+*{box-sizing:border-box;}
+body{margin:0; font-family:'Inter', sans-serif; color:var(--ink); background:var(--paper); cursor:none;}
+h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+::selection{background:var(--ink); color:var(--green);}
+@media (hover:none), (pointer:coarse){ body{cursor:auto;} #cursor-ring,#cursor-dot{display:none;} }
 
-  .layout{display:flex; min-height:100vh;}
-  .sidebar{
-    width:var(--sidebar-w); flex:0 0 var(--sidebar-w); border-right:1px solid var(--grey-line);
-    padding:32px 26px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
-  }
-  .avatar-wrap{position:relative; width:96px; height:96px; margin-bottom:18px;}
-  .blob{position:absolute; border-radius:10px;}
-  .blob.b1{width:38px; height:38px; background:var(--violet); top:-10px; left:-10px; transform:rotate(18deg);}
-  .blob.b2{width:30px; height:30px; background:var(--orange); top:-6px; right:-14px; transform:rotate(-12deg); border-radius:50%;}
-  .avatar{ width:96px; height:96px; border-radius:20px; position:relative; z-index:2; border:3px solid var(--paper); overflow:hidden; background:var(--ink); }
-  .avatar img{width:100%; height:100%; object-fit:cover;}
-  .badge{ display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; color:var(--green-deep); margin-bottom:14px; }
-  .badge::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--green-deep);}
-  .sb-name{font-size:1.6rem; font-weight:700; line-height:1.1;}
-  .sb-handle{color:var(--grey); font-size:0.88rem; margin-top:4px;}
-  .sb-loc{color:var(--grey); font-size:0.85rem; margin-top:8px; display:flex; align-items:center; gap:6px;}
-  .sb-role{font-weight:600; margin-top:14px; font-size:0.95rem;}
-  .sb-sub{color:var(--grey); font-size:0.78rem; margin-top:16px; text-transform:uppercase; letter-spacing:0.05em; font-weight:600;}
-  .sb-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
-  .sb-chips span{ font-size:0.76rem; border:1px solid var(--grey-line); border-radius:7px; padding:5px 9px; font-weight:500; }
-  .sb-actions{display:flex; gap:8px; margin-top:22px;}
-  .btn-black{ background:var(--ink); color:#fff; font-weight:600; font-size:0.85rem; border:none; padding:12px 18px; border-radius:100px; display:flex; align-items:center; gap:8px; flex:1; justify-content:center; }
-  .btn-circle{ width:42px; height:42px; border-radius:50%; border:1px solid var(--grey-line); display:flex; align-items:center; justify-content:center; flex:0 0 42px; }
-  .sb-nav{list-style:none; margin:30px 0 0; padding:0; display:flex; flex-direction:column; gap:2px;}
-  .sb-nav a{ display:flex; align-items:center; gap:12px; padding:11px 10px; border-radius:10px; font-size:0.9rem; font-weight:500; color:var(--grey); cursor:none; }
-  .sb-nav a:hover, .sb-nav a.active{background:#f3f3ef; color:var(--ink);}
-  .sb-foot{margin-top:auto; font-size:0.72rem; color:#b7b7ae;}
-  @media(max-width:900px){
-    .layout{flex-direction:column;}
-    .sidebar{width:100%; flex:none; position:relative; height:auto; border-right:none; border-bottom:1px solid var(--grey-line);}
-    .sb-nav{display:none;}
-  }
+#cursor-dot{ position:fixed; top:0; left:0; width:6px; height:6px; background:var(--ink); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+#cursor-ring{
+  position:fixed; top:0; left:0; width:38px; height:38px; border-radius:50%; border:1.5px solid var(--ink);
+  pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:center;
+  transition:width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
+  font-size:0.62rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+}
+#cursor-ring.on{ width:64px; height:64px; background:var(--ink); color:var(--green); border-color:var(--ink); }
 
-  .main{flex:1; min-width:0;}
-  .ps-hero{ background:var(--green); padding:56px 56px 44px; }
-  .ps-kicker{font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block;}
-  .ps-hero h1{ font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(2rem,4.6vw,3.4rem); line-height:1.02; }
-  .ps-hero p{margin-top:14px; max-width:560px; font-size:0.98rem; color:#0e0f0c; opacity:0.75; line-height:1.55;}
-  .ps-progress{display:flex; align-items:center; gap:14px; margin-top:28px; max-width:420px;}
-  .ps-bar{flex:1; height:8px; background:rgba(0,0,0,0.12); border-radius:100px; overflow:hidden;}
-  .ps-bar i{display:block; height:100%; background:var(--ink); border-radius:100px;}
-  .ps-progress span{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.85rem; white-space:nowrap;}
+.layout{display:flex; min-height:100vh;}
+.sidebar{
+  width:var(--sidebar-w); flex:0 0 var(--sidebar-w); border-right:1px solid var(--grey-line);
+  padding:32px 26px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
+}
+.avatar-wrap{position:relative; width:96px; height:96px; margin-bottom:18px;}
+.blob{position:absolute; border-radius:10px;}
+.blob.b1{width:38px; height:38px; background:var(--violet); top:-10px; left:-10px; transform:rotate(18deg);}
+.blob.b2{width:30px; height:30px; background:var(--orange); top:-6px; right:-14px; transform:rotate(-12deg); border-radius:50%;}
+.avatar{ width:96px; height:96px; border-radius:20px; position:relative; z-index:2; border:3px solid var(--paper); overflow:hidden; background:var(--ink); }
+.avatar img{width:100%; height:100%; object-fit:cover;}
+.badge{ display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; color:var(--green-deep); margin-bottom:14px; }
+.badge::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--green-deep);}
+.sb-name{font-size:1.6rem; font-weight:700; line-height:1.1;}
+.sb-handle{color:var(--grey); font-size:0.88rem; margin-top:4px;}
+.sb-loc{color:var(--grey); font-size:0.85rem; margin-top:8px; display:flex; align-items:center; gap:6px;}
+.sb-role{font-weight:600; margin-top:14px; font-size:0.95rem;}
+.sb-sub{color:var(--grey); font-size:0.78rem; margin-top:16px; text-transform:uppercase; letter-spacing:0.05em; font-weight:600;}
+.sb-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.sb-chips span{ font-size:0.76rem; border:1px solid var(--grey-line); border-radius:7px; padding:5px 9px; font-weight:500; }
+.sb-actions{display:flex; gap:8px; margin-top:22px;}
+.btn-black{ background:var(--ink); color:#fff; font-weight:600; font-size:0.85rem; border:none; padding:12px 18px; border-radius:100px; display:flex; align-items:center; gap:8px; flex:1; justify-content:center; }
+.btn-circle{ width:42px; height:42px; border-radius:50%; border:1px solid var(--grey-line); display:flex; align-items:center; justify-content:center; flex:0 0 42px; }
+.sb-nav{list-style:none; margin:30px 0 0; padding:0; display:flex; flex-direction:column; gap:2px;}
+.sb-nav a{ display:flex; align-items:center; gap:12px; padding:11px 10px; border-radius:10px; font-size:0.9rem; font-weight:500; color:var(--grey); cursor:none; }
+.sb-nav a:hover, .sb-nav a.active{background:#f3f3ef; color:var(--ink);}
+.sb-foot{margin-top:auto; font-size:0.72rem; color:#b7b7ae;}
+@media(max-width:900px){
+  .layout{flex-direction:column;}
+  .sidebar{width:100%; flex:none; position:relative; height:auto; border-right:none; border-bottom:1px solid var(--grey-line);}
+  .sb-nav{display:none;}
+}
+.main{flex:1; min-width:0;}
+footer{text-align:center; padding:20px; color:var(--grey); font-size:0.75rem;}
 
-  .ps-body{display:flex; gap:40px; padding:50px 56px 90px; align-items:flex-start;}
-  .ps-list{flex:1; min-width:0; display:flex; flex-direction:column; gap:26px;}
-  .week-row{
-    border:1px solid var(--grey-line); border-radius:16px; padding:22px 24px; cursor:none;
-    transition:border-color .2s ease;
-  }
-  .week-row.active-week{border-color:var(--ink);}
-  .week-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
-  .week-top h3{font-size:1.05rem; font-weight:700;}
-  .status{font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; padding:4px 10px; border-radius:100px;}
-  .status.done{background:var(--green); color:var(--ink);}
-  .status.pending{background:#f1f0e9; color:var(--grey);}
-  .week-teaser{color:var(--grey); font-size:0.85rem; margin-top:8px; line-height:1.5;}
 
-  .ps-panel{
-    flex:0 0 360px; position:sticky; top:40px; border:1px solid var(--grey-line); border-radius:20px;
-    padding:32px; background:#fffdf7; min-height:320px;
-  }
-  .ps-panel .pn-week{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--grey); text-transform:uppercase; letter-spacing:0.06em;}
-  .ps-panel h2{font-size:1.5rem; font-weight:700; margin:10px 0 14px;}
-  .ps-panel ul{margin:0; padding-left:18px; font-size:0.88rem; line-height:1.75; color:var(--ink);}
-  .ps-panel .empty{color:var(--grey); font-size:0.88rem; line-height:1.6;}
-  #panel-content{transition:opacity .25s ease;}
-  @media(max-width:900px){
-    .ps-body{flex-direction:column; padding:34px 24px 60px;}
-    .ps-panel{position:relative; top:0; flex:1 1 auto; width:100%;}
-    .ps-hero{padding:40px 24px 34px;}
-  }
+.ps-hero{ background:var(--green); padding:56px 56px 44px; }
+.ps-kicker{font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block;}
+.ps-hero h1{ font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(2rem,4.6vw,3.4rem); line-height:1.02; }
+.ps-hero p{margin-top:14px; max-width:560px; font-size:0.98rem; color:#0e0f0c; opacity:0.75; line-height:1.55;}
+.ps-progress{display:flex; align-items:center; gap:14px; margin-top:28px; max-width:420px;}
+.ps-bar{flex:1; height:8px; background:rgba(0,0,0,0.12); border-radius:100px; overflow:hidden;}
+.ps-bar i{display:block; height:100%; background:var(--ink); border-radius:100px;}
+.ps-progress span{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.85rem; white-space:nowrap;}
+.ps-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:50px 56px 90px; }
+.wk-card{ border:1px solid var(--grey-line); border-radius:16px; padding:20px; transition:transform .2s ease, border-color .2s ease; }
+.wk-card.done{cursor:none;}
+.wk-card.done:hover{transform:translateY(-4px); border-color:var(--ink);}
+.wk-card.pending{opacity:0.55;}
+.wk-n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.3rem;}
+.wk-title{font-size:0.82rem; color:var(--grey); margin-top:4px; line-height:1.35; min-height:34px;}
+.wk-status{display:inline-block; margin-top:12px; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; padding:4px 9px; border-radius:100px;}
+.wk-status.done{background:var(--green); color:var(--ink);}
+.wk-status.pending{background:#f1f0e9; color:var(--grey);}
+@media(max-width:1100px){ .ps-grid{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:760px){ .ps-grid{grid-template-columns:repeat(2,1fr); padding:34px 24px 60px;} .ps-hero{padding:40px 24px 34px;} }
 
-  footer{text-align:center; padding:20px; color:var(--grey); font-size:0.75rem;}
 </style>
 </head>
 <body>
-
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
-
 <div class="layout">
+
   <aside class="sidebar">
     <div class="avatar-wrap">
       <div class="blob b1"></div>
@@ -143,103 +126,124 @@
   </aside>
 
   <main class="main">
+
     <div class="ps-hero">
       <span class="ps-kicker">Incubator log</span>
       <h1>Protosem — 20 weeks</h1>
       <p>Forging through Protosem's 20-week incubator. Logging what actually happens, week by week — not a polished recap, the real one.</p>
       <div class="ps-progress">
-        <div class="ps-bar"><i id="progress-fill" style="width:10%"></i></div>
-        <span id="progress-label">2 / 20 logged</span>
+        <div class="ps-bar"><i style="width:15%"></i></div>
+        <span>3 / 20 logged</span>
       </div>
     </div>
-
-    <div class="ps-body">
-      <div class="ps-list" id="ps-list"><!-- weeks injected by JS --></div>
-      <div class="ps-panel">
-        <div class="pn-week" id="pn-week">Week 0</div>
-        <div id="panel-content"></div>
-      </div>
+    <div class="ps-grid">
+        <a class="wk-card done" href="protosem-week0.html" data-cursor="OPEN">
+          <div class="wk-n">Week 0</div>
+          <div class="wk-title">Orientation & First Impressions</div>
+          <span class="wk-status done">Completed</span>
+        </a>
+        <a class="wk-card done" href="protosem-week1.html" data-cursor="OPEN">
+          <div class="wk-n">Week 1</div>
+          <div class="wk-title">Icebreakers, Comics & 5S</div>
+          <span class="wk-status done">Completed</span>
+        </a>
+        <a class="wk-card done" href="protosem-week2.html" data-cursor="OPEN">
+          <div class="wk-n">Week 2</div>
+          <div class="wk-title">Frugal Thinking, Flowcharts, Scratch & an App</div>
+          <span class="wk-status done">Completed</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=3" data-cursor="OPEN">
+          <div class="wk-n">Week 3</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=4" data-cursor="OPEN">
+          <div class="wk-n">Week 4</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=5" data-cursor="OPEN">
+          <div class="wk-n">Week 5</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=6" data-cursor="OPEN">
+          <div class="wk-n">Week 6</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=7" data-cursor="OPEN">
+          <div class="wk-n">Week 7</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=8" data-cursor="OPEN">
+          <div class="wk-n">Week 8</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=9" data-cursor="OPEN">
+          <div class="wk-n">Week 9</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=10" data-cursor="OPEN">
+          <div class="wk-n">Week 10</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=11" data-cursor="OPEN">
+          <div class="wk-n">Week 11</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=12" data-cursor="OPEN">
+          <div class="wk-n">Week 12</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=13" data-cursor="OPEN">
+          <div class="wk-n">Week 13</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=14" data-cursor="OPEN">
+          <div class="wk-n">Week 14</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=15" data-cursor="OPEN">
+          <div class="wk-n">Week 15</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=16" data-cursor="OPEN">
+          <div class="wk-n">Week 16</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=17" data-cursor="OPEN">
+          <div class="wk-n">Week 17</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=18" data-cursor="OPEN">
+          <div class="wk-n">Week 18</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
+        <a class="wk-card pending" href="protosem-pending.html?week=19" data-cursor="OPEN">
+          <div class="wk-n">Week 19</div>
+          <div class="wk-title">Not logged yet</div>
+          <span class="wk-status pending">Pending</span>
+        </a>
     </div>
-
     <footer>Designed &amp; built by Satheesh · 2026</footer>
+
   </main>
 </div>
-
 <script>
-  const WEEKS = [
-    { n:0, title:'Orientation', done:true,
-      teaser:'First week at Protosem — orientation and meeting the cohort.',
-      points:[
-        'First visit to Protosem',
-        'Explored the space and how the program runs',
-        'Orientation session covering the program structure',
-        'Introduced to teammates and the rest of the cohort'
-      ]
-    },
-    { n:1, title:'Ice-breaking & 5S', done:true,
-      teaser:'Ice-breaking sessions, a comic-to-life exercise, and 5S on the workplace.',
-      points:[
-        'Ice-breaking sessions with the cohort',
-        "Compared comic panels to real life, presented it to everyone",
-        'Ran a 5S exercise on the workplace setup'
-      ]
-    }
-  ];
-  // Weeks 2–19: not logged yet — placeholders so the structure is ready for future updates
-  for(let n=2; n<=19; n++){
-    WEEKS.push({ n, title:'Not logged yet', done:false, teaser:'Coming up — will be updated after the week.', points:[] });
-  }
 
-  const listEl = document.getElementById('ps-list');
-  WEEKS.forEach(w=>{
-    const row = document.createElement('div');
-    row.className = 'week-row';
-    row.id = 'week-'+w.n;
-    row.innerHTML = `
-      <div class="week-top">
-        <h3>Week ${w.n} — ${w.title}</h3>
-        <span class="status ${w.done ? 'done' : 'pending'}">${w.done ? 'Completed' : 'Pending'}</span>
-      </div>
-      <p class="week-teaser">${w.teaser}</p>
-    `;
-    listEl.appendChild(row);
-  });
-
-  const doneCount = WEEKS.filter(w=>w.done).length;
-  document.getElementById('progress-fill').style.width = Math.round((doneCount/20)*100) + '%';
-  document.getElementById('progress-label').textContent = `${doneCount} / 20 logged`;
-
-  const panelWeek = document.getElementById('pn-week');
-  const panelContent = document.getElementById('panel-content');
-  function renderPanel(w){
-    panelWeek.textContent = 'Week ' + w.n;
-    panelContent.style.opacity = 0;
-    setTimeout(()=>{
-      if(w.done){
-        panelContent.innerHTML = `<h2>${w.title}</h2><ul>${w.points.map(p=>`<li>${p}</li>`).join('')}</ul>`;
-      } else {
-        panelContent.innerHTML = `<h2>${w.title}</h2><p class="empty">Nothing logged yet for week ${w.n}. Check back once it happens.</p>`;
-      }
-      panelContent.style.opacity = 1;
-    }, 120);
-  }
-  renderPanel(WEEKS[0]);
-
-  const rows = document.querySelectorAll('.week-row');
-  const psIo = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{
-      if(en.isIntersecting){
-        rows.forEach(r=>r.classList.remove('active-week'));
-        en.target.classList.add('active-week');
-        const n = parseInt(en.target.id.split('-')[1]);
-        const w = WEEKS.find(x=>x.n===n);
-        if(w) renderPanel(w);
-      }
-    });
-  }, { rootMargin:'-40% 0px -50% 0px', threshold:0 });
-  rows.forEach(r=> psIo.observe(r));
-
-  // custom cursor
   const dot = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
   let mouseX=0, mouseY=0, ringX=0, ringY=0;
@@ -256,6 +260,8 @@
     el.addEventListener('mouseenter', ()=>{ ring.classList.add('on'); ring.textContent = el.getAttribute('data-cursor'); });
     el.addEventListener('mouseleave', ()=>{ ring.classList.remove('on'); ring.textContent=''; });
   });
+
+
 </script>
 </body>
 </html>
